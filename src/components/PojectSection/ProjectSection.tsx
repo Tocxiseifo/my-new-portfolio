@@ -1,64 +1,102 @@
-//=================Imports===========
-import { motion , AnimatePresence } from "motion/react"
+import { motion, AnimatePresence } from "motion/react"
 import { ProjectLists } from "./projectListData"
 import { useState } from "react"
 import useMouseTracker from "../../Hooks/useMouse"
 
-
-
 export default function ProjectSection() {
-    const [activeId , setActiveId] = useState<number | null>(null)
-    const {x , y} = useMouseTracker()
-    return(
-        <section id="Projects" className="w-full h-180 md:h-210 lg:h-250 bg-white text-main-color font-seif text-[16px] px-3 sm:px-5 lg:px-0">
-            {ProjectLists.map((project,index ) =>{
-                return(
-                    <>
-                        <motion.div 
-                        key={project.id} 
-                        initial={{opacity:0 , y:100}} 
-                        whileInView={{ opacity: 1, y: 0 }} 
-                        viewport={{ once: true, amount: 0.3 }} 
-                        onMouseEnter={() => setActiveId(project.id)}
-                        onMouseLeave={() => setActiveId(null)}
-                        transition={{duration:1 , ease:'easeOut' ,delay:index * 0.6}}  
-                        className="flex flex-col w-full h-auto pt-10 sm:pt-14 lg:pt-20"
+    const [activeId, setActiveId] = useState<number | null>(null)
+    const { x, y } = useMouseTracker()
+    const activeProject = ProjectLists.find((project) => project.id === activeId) ?? null
+
+    const previewStyle =
+        activeProject && x !== null && y !== null
+            ? {
+                left: Math.min(x + 24, Math.max(16, window.innerWidth - 564)),
+                top: Math.min(y + 24, Math.max(16, window.innerHeight - 344)),
+            }
+            : undefined
+
+    return (
+        <section id="Projects" className="relative w-full bg-white text-main-color font-seif px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-28">
+            <div className="mx-auto w-full max-w-[1280px]">
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                >
+                    <p className="text-xs uppercase tracking-[0.3em] text-gray-500">Selected work</p>
+                    <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Projects</h2>
+                </motion.div>
+
+                <div className="mt-10">
+                    {ProjectLists.map((project, index) => (
+                        <motion.article
+                            key={project.id}
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.7, ease: "easeOut", delay: index * 0.12 }}
+                            onMouseEnter={() => setActiveId(project.id)}
+                            onMouseLeave={() => setActiveId(null)}
+                            className="group relative overflow-hidden border-t border-black/15 last:border-b"
                         >
-                            <div className="flex flex-col h-18 ml-0 sm:ml-2 lg:ml-5 relative border-2 border-transparent text-main-color rounded-md overflow-hidden group">
-                                <span className="absolute inset-0 bg-black translate-y-full group-hover:translate-y-0 transition-transform duration-400 z-0"></span>
-                                <div className="relative flex flex-col z-10 ml-3 sm:ml-4 lg:ml-5 mt-2 h-37 group-hover:text-white transition-colors duration-400 pr-2">
-                                    <a href={project.Link} className="text-lg sm:text-xl lg:text-2xl cursor-pointer border-2 border-b-main-color border-t-transparent border-x-transparent">{project.title}</a>
-                                    <span className="text-gray-400 text-xs sm:text-sm lg:text-sm break-words">{project.techStack}</span>
+                            <span
+                                aria-hidden="true"
+                                className="absolute inset-0 z-0 translate-y-full bg-black transition-transform duration-500 group-hover:translate-y-0"
+                            />
+                            <div className="relative z-10 flex flex-col gap-5 px-2 py-8 transition-colors duration-500 group-hover:text-white sm:px-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:py-10">
+                                <div className="max-w-3xl">
+                                    <h3 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+                                        {project.title}
+                                    </h3>
+                                    <p className="mt-3 font-sans text-sm leading-relaxed text-gray-600 transition-colors duration-500 group-hover:text-gray-300 sm:text-base">
+                                        {project.description}
+                                    </p>
+                                    <p className="mt-3 font-sans text-xs font-medium text-gray-500 transition-colors duration-500 group-hover:text-gray-400 sm:text-sm">
+                                        {project.techStack.join("  ·  ")}
+                                    </p>
+                                </div>
+
+                                <div className="flex shrink-0 flex-wrap gap-3">
+                                    {project.links.map((link) => (
+                                        <a
+                                            key={link.url}
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="rounded-full border border-current px-4 py-2 font-sans text-sm font-semibold transition-colors duration-300 hover:bg-black hover:text-white group-hover:hover:bg-white group-hover:hover:text-black"
+                                        >
+                                            {link.label}
+                                        </a>
+                                    ))}
                                 </div>
                             </div>
-                            <AnimatePresence>
-                                {activeId === project.id && (
-                                <motion.div
-                                    initial={{ opacity: 0, scale: 0.5, rotate: 5 }}
-                                    animate={{ 
-                                    opacity: 1, 
-                                    scale: 1, 
-                                    rotate: 0,
-                                    x: x ?? 0 - 50, 
-                                    y: y ?? 0 + 150  
-                                    }}
-                                    exit={{ opacity: 0, scale: 0.8, rotate: -5 }}
-                                    transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-                                    className="hidden lg:block absolute top-200 left-0 pointer-events-none z-50 w-[600px] h-[350px] rounded-2xl overflow-hidden border border-white/20 shadow-2xl"
-                                >
-                                    <img 
-                                    src={project.image} 
-                                    alt={project.title} 
-                                    className="w-full h-full object-cover  transition-all  duration-700"
-                                    />
-                                    <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
-                                </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </motion.div>
-                    </>
-                )
-            })}
+                        </motion.article>
+                    ))}
+                </div>
+            </div>
+
+            <AnimatePresence>
+                {activeProject && (
+                    <motion.div
+                        key={activeProject.id}
+                        initial={{ opacity: 0, scale: 0.92, rotate: 2 }}
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        exit={{ opacity: 0, scale: 0.92, rotate: -2 }}
+                        transition={{ type: "spring", stiffness: 180, damping: 20 }}
+                        style={previewStyle}
+                        className="pointer-events-none fixed z-50 hidden h-[320px] w-[540px] overflow-hidden rounded-2xl border border-white/20 shadow-2xl xl:block"
+                    >
+                        <img
+                            src={activeProject.image}
+                            alt={activeProject.imageAlt}
+                            className="h-full w-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     )
 }
