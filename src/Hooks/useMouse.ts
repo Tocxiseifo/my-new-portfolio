@@ -20,7 +20,6 @@ export default function useMouseTracker() {
         };
         window.addEventListener('mousemove', handle);
         
-        // ننظف الـ listener مرة واحدة بس لما الـ component يتمسح
         return () => window.removeEventListener('mousemove', handle);
     }, []);
     

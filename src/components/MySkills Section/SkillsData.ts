@@ -45,13 +45,13 @@ export const skillsData : MySkillsData[] = [
         style:'flex flex-col gap-8 justify-center items-center  1440:w-65  h-80 w-67 rounded-3xl hover:bg-linear-to-b hover:from-white/10 hover:to-[#38BDF8] bg-neutral-900 grayscale hover:grayscale-0 border hover:border-[#38BDF8] transition-all duration-500 hover:duration-500 border-white/10 p-6 relative group overflow-hidden hover:shadow-[0px_0px_20px_2px_#38BDF8] hover:translate-y-[-15px] '
     },
     {
-        text:'Framer Motion',
+        text:'Motion',
         id:5,
         img:framermotion,
         style:'flex flex-col gap-8 justify-center items-center  1440:w-65  h-80 w-67 rounded-3xl hover:bg-linear-to-b hover:from-white/10 hover:to-[#FF00C8] bg-neutral-900 grayscale hover:grayscale-0 border hover:border-[#FF00C8] transition-all duration-500 hover:duration-500 border-white/10 p-6 relative group overflow-hidden hover:shadow-[0px_0px_20px_2px_#FF00C8] hover:translate-y-[-15px] '
     },
     {
-        text:'Axios Api',
+        text:'Axios',
         id:6,
         img:axiosApi,
         style:'flex flex-col gap-8 justify-center items-center  1440:w-65  h-80 w-67 rounded-3xl hover:bg-linear-to-b hover:from-white/10 hover:to-[#5A29E4] bg-neutral-900 grayscale hover:grayscale-0 border hover:border-[#5A29E4] transition-all duration-500 hover:duration-500 p-6 border-white/10 relative group overflow-hidden hover:shadow-[0px_0px_20px_2px_#5A29E4] hover:translate-y-[-15px] '
@@ -75,7 +75,7 @@ export const skillsData : MySkillsData[] = [
         style:'flex flex-col gap-25 pt-25 justify-center items-center  1440:w-65  h-80 w-67 rounded-3xl hover:bg-linear-to-b hover:from-white/10 hover:to-[#CA4245] bg-neutral-900 grayscale hover:grayscale-0 border hover:border-[#CA4245] transition-all duration-500 hover:duration-500 p-6 border-white/10 relative group overflow-hidden hover:shadow-[0px_0px_20px_2px_#CA4245] hover:translate-y-[-15px] '
     },
     {
-        text:'Node.JS',
+        text:'Node.js',
         id:10,
         img:nodejs,
         style:'flex flex-col gap-8 justify-center items-center  1440:w-65  h-80 w-67 rounded-3xl hover:bg-linear-to-b hover:from-white/10 hover:to-[#6cc24a] bg-neutral-900 grayscale hover:grayscale-0 border hover:border-[#6cc24a] transition-all duration-500 hover:duration-500  p-6 relative border-white/10 group overflow-hidden hover:shadow-[0px_0px_20px_2px_#6cc24a] hover:translate-y-[-15px] '

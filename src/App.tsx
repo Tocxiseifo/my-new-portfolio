@@ -15,7 +15,6 @@ function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    // منع المتصفح من استعادة مكان السكرول القديم
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
