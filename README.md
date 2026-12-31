@@ -194,8 +194,8 @@ No license has been specified for this repository. All rights are reserved by th
 
 **Seif Ahmad** — Full-Stack Software Engineer, Alexandria, Egypt
 
-- Email: [seifogamer391@gmail.com](mailto:seifogamer391@gmail.com)
+- Email: [seifahmad200811@gmail.com](mailto:seifahmad200811@gmail.com)
 - Phone / WhatsApp: [+20 120 037 4973](https://wa.me/201200374973)
-- LinkedIn: [linkedin.com/in/seif-ahmed-b4bab031b](https://www.linkedin.com/in/seif-ahmed-b4bab031b/)
+- LinkedIn: [linkedin.com/in/seif-venom-19646a438](https://www.linkedin.com/in/seif-venom-19646a438)
 - GitHub: [github.com/Tocxiseifo](https://github.com/Tocxiseifo)
 - Portfolio: [my-new-portfolio-gamma-eight.vercel.app](https://my-new-portfolio-gamma-eight.vercel.app/)

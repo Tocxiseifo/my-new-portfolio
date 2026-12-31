@@ -9,7 +9,7 @@ export const socialLinks: SocialLink[] = [
     {
         id: 0,
         name: 'LinkedIn',
-        url: 'https://www.linkedin.com/in/seif-ahmed-b4bab031b/',
+        url: 'https://www.linkedin.com/in/seif-venom-19646a438',
         color: '#0077B5',
     },
     {
@@ -21,7 +21,7 @@ export const socialLinks: SocialLink[] = [
     {
         id: 2,
         name: 'Email',
-        url: 'mailto:seifogamer391@gmail.com',
+        url: 'mailto:seifahmad200811@gmail.com',
         color: '#EA4335',
     },
     {
